@@ -30,11 +30,11 @@ py skill/tests/test_cli.py                       # CLI, Word round trip, file fo
 py skill/tests/test_cli.py CLI.test_spectrum     # one test (or: py -m pytest skill/tests -k spectrum)
 py skill/tests/make_golden.py                    # re-run the 16 cases through taskpane.html in headless Edge/Chrome
 py tools/build_artifact.py --check               # rebuild the artifact page and check it reads the fake files to the same Tm
-py tools/install_skill.py                        # copy the skill to ~/.claude/skills/cdfit and build dist/cdfit-skill.zip
+py tools/install_skill.py --zip-only             # build dist/cdfit-skill.zip (without the flag it also copies the skill to ~/.claude/skills/cdfit)
 py -m http.server 3000 -d src                    # preview the add-in at http://localhost:3000/taskpane.html
 ```
 
 ## Publishing
 
 - Artifact page: republish `artifact/cdfit.html` with the Artifact tool (icon `chart`, capabilities `downloads` and `sample`).
-- Lab-wide skill: `install_skill.py` updates only the local copy. The Fiala Lab MUNI copy changes when `dist/cdfit-skill.zip` is uploaded under claude.ai Organization settings → Plugins & skills → Add → Upload a skill.
+- Lab-wide skill: the only installed copy is the Fiala Lab MUNI one. It changes when `dist/cdfit-skill.zip` is uploaded under claude.ai Organization settings → Plugins & skills → the cdfit row's menu → Upload new version; sessions started afterwards get it. A local copy in `~/.claude/skills/cdfit` (from `install_skill.py` without `--zip-only`) is only for testing a change before the upload: delete it afterwards, or the skill shows up twice.
